@@ -1,5 +1,4 @@
 import * as React from "react"
-import { addPropertyControls } from "framer"
 
 const SUPABASE_URL = "https://eqyupmylqwyinuvqtpoh.supabase.co"
 const KEY = "sb_publishable_4VxjWI9pcgQH3_NgZNrbbg_LbSiDJvq"
@@ -285,4 +284,3 @@ export default function KrelvenAdmin({ style }) {
     </div>
   </main>
 }
-addPropertyControls(KrelvenAdmin,{})
