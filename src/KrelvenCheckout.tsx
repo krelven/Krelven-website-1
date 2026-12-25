@@ -1,5 +1,4 @@
 import * as React from "react"
-import { addPropertyControls, ControlType } from "framer"
 
 const ENDPOINT = "https://eqyupmylqwyinuvqtpoh.supabase.co/functions/v1/krelven-checkout"
 const PUBLIC_KEY = "sb_publishable_4VxjWI9pcgQH3_NgZNrbbg_LbSiDJvq"
@@ -154,4 +153,3 @@ main.kv-checkout-page{padding:22px 16px!important}
 }@media(max-width:420px){main.kv-checkout-page{padding:22px 14px!important}.kv-checkout-page form{gap:14px!important}.kv-checkout-page label{min-width:0}.kv-checkout-page button{width:100%}}`}</style>
   </main>
 }
-addPropertyControls(KrelvenCheckout,{upiQrImage:{type:ControlType.Image,title:"UPI QR image"}})
