@@ -1,5 +1,4 @@
 import * as React from "react"
-import { addPropertyControls, ControlType } from "framer"
 
 const KREL_HERO="https://framerusercontent.com/images/tDntmUo9U9vwxEl2VH2ofWyhoU8.png"
 const KREL_BRUSH="https://framerusercontent.com/images/ZiSOrLbL53rc5JBQEGvyjnJLrQ.png"
@@ -473,4 +472,3 @@ main.kv-info-page .kv-cart-layout>aside a{font-size:10px!important}
     </div>
   </main>
 }
-addPropertyControls(KrelvenInfoPage,{title:{type:ControlType.String,title:"Page title",defaultValue:"KRELVEN"},description:{type:ControlType.String,title:"Description",defaultValue:"Care for Your Sneakers."}})
