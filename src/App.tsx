@@ -56,10 +56,10 @@ const pages: Record<string, { title: string; description: string }> = {
 
 export default function App() {
   const path = window.location.pathname.replace(/\/$/, "") || "/"
-  if (path === "/") return <KrelvenHome />
-  if (path === "/checkout") return <KrelvenCheckout />
-  if (path === "/admin") return <KrelvenAdmin />
+  if (path === "/") return <KrelvenHome style={{}} />
+  if (path === "/checkout") return <KrelvenCheckout style={{}} />
+  if (path === "/admin") return <KrelvenAdmin style={{}} />
   const page = pages[path]
-  if (page) return <KrelvenInfoPage title={page.title} description={page.description} />
-  return <KrelvenHome />
+  if (page) return <KrelvenInfoPage title={page.title} description={page.description} style={{}} />
+  return <KrelvenHome style={{}} />
 }
