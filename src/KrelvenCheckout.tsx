@@ -9,6 +9,9 @@ export default function KrelvenCheckout({ style, upiQrImage = DEFAULT_UPI_QR }) 
   const [form, setForm] = React.useState({ customer_name:"", mobile:"", email:"", address:"", city:"", state:"", pincode:"", quantity:1, website:"" })
   const [busy, setBusy] = React.useState(false)
   const [error, setError] = React.useState("")
+  const [couponCode, setCouponCode] = React.useState("")
+  const [couponApplied, setCouponApplied] = React.useState(false)
+  const [couponMessage, setCouponMessage] = React.useState("")
   const [order, setOrder] = React.useState(null)
   const paymentUri = order ? (order.payment?.upi_uri || ("upi://pay?pa=herobrine9703@okaxis&pn=KRELVEN&am=" + (order.total_paise / 100).toFixed(2) + "&cu=INR&tn=" + encodeURIComponent("KRELVEN Order " + order.order_number))) : null
   const qrImage = paymentUri ? "https://api.qrserver.com/v1/create-qr-code/?size=280x280&data=" + encodeURIComponent(paymentUri) : null
@@ -45,7 +48,7 @@ export default function KrelvenCheckout({ style, upiQrImage = DEFAULT_UPI_QR }) 
       const response = await fetch(ENDPOINT, {
         method:"POST",
         headers:{"Content-Type":"application/json","apikey":PUBLIC_KEY},
-        body:JSON.stringify({...form,items:cartItems})
+        body:JSON.stringify({...form,coupon_code:couponApplied?couponCode.trim().toUpperCase():"",items:cartItems})
       })
       const data = await response.json()
       if (!response.ok) throw new Error(data?.error || "We couldn't create your order. Please try again.")
@@ -113,9 +116,11 @@ export default function KrelvenCheckout({ style, upiQrImage = DEFAULT_UPI_QR }) 
         </section>
         <aside className="kv-checkout-aside" style={{background:"#171717",color:"#f5f5f5",padding:"clamp(22px,4vw,36px)",border:"1px solid #333",position:"sticky",top:24}}>
           <div style={{fontSize:11,letterSpacing:".18em",fontWeight:700,color:"#aaa"}}>YOUR ORDER</div>
+          <div style={{marginTop:22,padding:14,background:"#202020",border:"1px solid #444"}}><div style={{fontSize:11,fontWeight:800,letterSpacing:".12em",marginBottom:10}}>HAVE A COUPON CODE?</div><div style={{display:"flex",gap:8}}><input aria-label="Coupon code" value={couponCode} onChange={e=>{setCouponCode(e.target.value.toUpperCase());setCouponApplied(false);setCouponMessage("")}} placeholder="Enter code" style={{minWidth:0,flex:1,padding:12,border:"1px solid #555",background:"#111",color:"#fff",fontSize:14}}/><button type="button" onClick={()=>{if(couponCode.trim().toUpperCase()==="FOUNDER100"){setCouponCode("FOUNDER100");setCouponApplied(true);setCouponMessage("₹100 discount will be applied to your order.")}else{setCouponApplied(false);setCouponMessage("Invalid coupon code.")}}} style={{padding:"10px 14px",background:"#d71920",color:"#fff",border:0,fontWeight:800,fontSize:11}}>APPLY</button></div>{couponMessage&&<div role="status" style={{marginTop:10,fontSize:12,color:couponApplied?"#9ed6a6":"#ff9b9b"}}>{couponMessage}</div>}</div>
 {cartItems.map(item=><div key={item.sku} style={{display:"grid",gridTemplateColumns:"76px minmax(0,1fr)",gap:12,alignItems:"center",padding:"16px 0",borderBottom:"1px solid #333"}}><img src={productImage(item.sku)} alt={productName(item.sku)} style={{width:76,height:82,objectFit:"contain",background:"#101010"}}/><div><b style={{fontSize:14}}>{productName(item.sku)}</b><div style={{fontSize:12,color:"#aaa",marginTop:6}}>Quantity: {item.quantity}</div><div style={{fontSize:13,marginTop:6}}>₹{(item.sku==="KRELVEN-KIT"?599:399)*item.quantity}</div></div></div>)}
            <div style={{display:"flex",justifyContent:"space-between",padding:"18px 0",borderBottom:"1px solid #eee"}}><span>Estimated subtotal</span><b>₹{cartEstimate}</b></div>
            <div style={{display:"flex",justifyContent:"space-between",padding:"18px 0",borderBottom:"1px solid #eee"}}><span>Shipping</span><span>Calculated at checkout</span></div>
+           {couponApplied&&<div style={{display:"flex",justifyContent:"space-between",padding:"14px 0",color:"#9ed6a6"}}><span>FOUNDER100 discount</span><b>−₹100</b></div>}
         </aside>
       </div>}
       <footer style={{borderTop:"1px solid #e5e5e5",marginTop:72,paddingTop:22,fontSize:11,color:"#888"}}>© KRELVEN · Care for Your Sneakers · <a href="https://instagram.com/krelven.official" style={{color:"#c7c7c7"}}>@krelven.official</a></footer>
