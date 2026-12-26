@@ -18,6 +18,7 @@ export default function KrelvenAdmin({ style }) {
   const [error,setError] = React.useState("")
   const [ready,setReady] = React.useState(false)
   const [captchaToken,setCaptchaToken] = React.useState("")
+  const [captchaError,setCaptchaError] = React.useState("")
   const captchaContainer = React.useRef(null)
   const captchaWidgetId = React.useRef(null)
   const [filter,setFilter] = React.useState("all")
@@ -65,32 +66,55 @@ export default function KrelvenAdmin({ style }) {
 
   React.useEffect(() => {
     let cancelled = false
+    let retryTimer: number | undefined
     const w = window as any
     const renderCaptcha = () => {
-      if (cancelled || !captchaContainer.current || !w.turnstile) return
-      if (captchaWidgetId.current !== null) return
-      captchaWidgetId.current = w.turnstile.render(captchaContainer.current, {
-        sitekey: TURNSTILE_SITE_KEY,
-        theme: "light",
-        callback: (value) => setCaptchaToken(value),
-        "expired-callback": () => setCaptchaToken(""),
-        "error-callback": () => setCaptchaToken(""),
-      })
+      if (cancelled || !captchaContainer.current || !w.turnstile) return false
+      if (captchaWidgetId.current !== null) return true
+      try {
+        captchaWidgetId.current = w.turnstile.render(captchaContainer.current, {
+          sitekey: TURNSTILE_SITE_KEY,
+          theme: "light",
+          callback: (value) => { setCaptchaError(""); setCaptchaToken(value) },
+          "expired-callback": () => setCaptchaToken(""),
+          "error-callback": (code) => {
+            setCaptchaToken("")
+            setCaptchaError(String(code || "unknown"))
+          },
+        })
+        return true
+      } catch (error) {
+        setCaptchaError(error?.message || "widget-render-failed")
+        return false
+      }
     }
-    if (w.turnstile) renderCaptcha()
-    else {
-      let script = document.querySelector('script[src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"]') as HTMLScriptElement | null
+    if (!renderCaptcha()) {
+      let script = document.querySelector('script[src^="https://challenges.cloudflare.com/turnstile/v0/api.js"]') as HTMLScriptElement | null
       if (!script) {
         script = document.createElement("script")
         script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
         script.async = true
         script.defer = true
+        script.addEventListener("load", () => renderCaptcha(), { once: true })
+        script.addEventListener("error", () => setCaptchaError("turnstile-api-load-failed"), { once: true })
         document.head.appendChild(script)
+      } else {
+        script.addEventListener("load", () => renderCaptcha(), { once: true })
+        script.addEventListener("error", () => setCaptchaError("turnstile-api-load-failed"), { once: true })
       }
-      script.addEventListener("load", renderCaptcha)
+      let attempts = 0
+      retryTimer = window.setInterval(() => {
+        attempts += 1
+        if (renderCaptcha() || attempts >= 100) {
+          if (retryTimer !== undefined) window.clearInterval(retryTimer)
+          retryTimer = undefined
+          if (attempts >= 100 && !w.turnstile) setCaptchaError("turnstile-api-not-ready")
+        }
+      }, 100)
     }
     return () => {
       cancelled = true
+      if (retryTimer !== undefined) window.clearInterval(retryTimer)
       if (captchaWidgetId.current !== null && w.turnstile) {
         w.turnstile.remove(captchaWidgetId.current)
         captchaWidgetId.current = null
@@ -208,6 +232,7 @@ export default function KrelvenAdmin({ style }) {
           <label style={{fontSize:12,fontWeight:700}}>PASSWORD<input type="password" required value={password} onChange={e=>setPassword(e.target.value)} style={{display:"block",boxSizing:"border-box",width:"100%",padding:14,marginTop:8,border:"1px solid #ddd"}}/></label>
           <label style={{fontSize:12,fontWeight:700}}>SECRET ACCESS KEYWORD<input type="password" required autoComplete="off" value={accessKey} onChange={e=>setAccessKey(e.target.value)} style={{display:"block",boxSizing:"border-box",width:"100%",padding:14,marginTop:8,border:"1px solid #ddd"}}/><small style={{display:"block",marginTop:6,color:"#888",fontWeight:400}}>Additional private verification required for every admin request.</small></label>
           <div ref={captchaContainer} style={{minHeight:65,display:"flex",justifyContent:"flex-start",alignItems:"center"}} aria-label="Cloudflare CAPTCHA verification"/>
+          {captchaError && <p role="alert" style={{color:"#a21b13",fontSize:12}}>CAPTCHA diagnostic: {captchaError}</p>}
           {error && <p role="alert" style={{color:"#a21b13",fontSize:13}}>{error}</p>}
           <button type="submit" disabled={busy} style={{...button,padding:16}}>{busy?"SIGNING IN…":"SECURE SIGN IN →"}</button>
         </form>
