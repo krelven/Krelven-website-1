@@ -3,3 +3,61 @@ html { scroll-behavior: smooth; background: #090909; }
 body { margin: 0; min-width: 320px; min-height: 100vh; background: #090909; }
 button, input, textarea, select { font: inherit; }
 img, video { max-width: 100%; }
+
+
+/* KRELVEN grey glassmorphism refresh */
+.kv-nav {
+  position: sticky !important;
+  isolation: isolate;
+  overflow: hidden;
+  background: rgba(145, 145, 145, .30) !important;
+  border-bottom: 1px solid rgba(255,255,255,.30) !important;
+  box-shadow: 0 10px 34px rgba(0,0,0,.20), inset 0 1px 0 rgba(255,255,255,.16);
+  -webkit-backdrop-filter: blur(22px) saturate(135%) !important;
+  backdrop-filter: blur(22px) saturate(135%) !important;
+}
+.kv-nav::before {
+  content: "";
+  position: absolute;
+  inset: -16px;
+  z-index: -1;
+  background:
+    linear-gradient(rgba(150,150,150,.46), rgba(115,115,115,.34)),
+    url("https://framerusercontent.com/images/ILdG97FNmQFaiYbztyDK6oGA.png") center 48% / cover no-repeat;
+  filter: blur(11px);
+  opacity: .72;
+  transform: scale(1.06);
+  pointer-events: none;
+}
+.kv-nav > * { position: relative; z-index: 1; }
+.kv-nav a, .kv-nav button { text-shadow: 0 1px 8px rgba(0,0,0,.48); }
+.kv-heroVisual { border: 1px solid rgba(255,255,255,.30) !important; }
+.kv-heroVisual > div:last-child {
+  background: rgba(130,130,130,.28);
+  border: 1px solid rgba(255,255,255,.30);
+  border-radius: 12px;
+  padding: 11px 14px;
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+  box-shadow: 0 8px 28px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,255,255,.18);
+}
+.kv-card, .kv-stepCard, .kv-productFacts article, .kv-motionGrid article {
+  background: linear-gradient(145deg, rgba(150,150,150,.20), rgba(70,70,70,.12)) !important;
+  border: 1px solid rgba(255,255,255,.20) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(125%);
+  backdrop-filter: blur(16px) saturate(125%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 16px 40px rgba(0,0,0,.18);
+}
+.kv-productFeature > div:first-child, .kv-productFeature > div:nth-child(2) {
+  border-color: rgba(255,255,255,.24) !important;
+}
+@media (max-width:760px) {
+  .kv-nav::before { background-position: center; }
+  .kv-nav { background: rgba(135,135,135,.34) !important; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .kv-nav, .kv-heroVisual > div:last-child, .kv-card, .kv-stepCard {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+}
