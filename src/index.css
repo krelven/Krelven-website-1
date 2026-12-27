@@ -9,7 +9,7 @@ img, video { max-width: 100%; }
 .kv-nav {
   position: sticky !important;
   isolation: isolate;
-  overflow: hidden;
+  overflow: visible;
   background: rgba(145, 145, 145, .30) !important;
   border-bottom: 1px solid rgba(255,255,255,.30) !important;
   box-shadow: 0 10px 34px rgba(0,0,0,.20), inset 0 1px 0 rgba(255,255,255,.16);
@@ -60,4 +60,98 @@ img, video { max-width: 100%; }
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
   }
+}
+
+
+/* KRELVEN — premium frosted-glass art direction */
+.kv-nav {
+  background: rgba(112, 116, 122, .38) !important;
+  border-bottom: 1px solid rgba(255,255,255,.24) !important;
+  box-shadow: 0 12px 36px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.20);
+  -webkit-backdrop-filter: blur(26px) saturate(145%) !important;
+  backdrop-filter: blur(26px) saturate(145%) !important;
+}
+.kv-nav::before {
+  background:
+    linear-gradient(90deg, rgba(30,30,32,.54), rgba(130,130,130,.28), rgba(25,25,25,.52)),
+    url("https://framerusercontent.com/images/ILdG97FNmQFaiYbztyDK6oGA.png") center 48% / cover no-repeat;
+  filter: blur(13px);
+  opacity: .86;
+}
+.kv-nav > a:first-child { letter-spacing: .24em !important; }
+.kv-navlinks a { position: relative; }
+.kv-navlinks a::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 100%; bottom: -8px;
+  height: 1px;
+  background: #f1f1f1;
+  transition: right .28s ease;
+}
+.kv-navlinks a:hover::after { right: 0; }
+.kv-heroVisual {
+  border-radius: 22px;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 42%, #555 0%, #252525 47%, #101010 100%) !important;
+  box-shadow: 0 36px 100px rgba(0,0,0,.48), inset 0 1px 0 rgba(255,255,255,.20) !important;
+}
+.kv-heroVisual img {
+  transform: scale(.96);
+  filter: drop-shadow(0 28px 35px rgba(0,0,0,.36));
+}
+.kv-heroVisual > div:last-child {
+  left: 18px !important;
+  right: 18px;
+  bottom: 18px !important;
+  width: auto;
+  background: linear-gradient(115deg, rgba(160,160,160,.40), rgba(85,85,85,.25)) !important;
+  border: 1px solid rgba(255,255,255,.34) !important;
+  border-radius: 15px !important;
+  -webkit-backdrop-filter: blur(24px) saturate(150%) !important;
+  backdrop-filter: blur(24px) saturate(150%) !important;
+  box-shadow: 0 12px 38px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.20) !important;
+}
+.kv-productFeature > div:first-child {
+  border-radius: 20px;
+  background: radial-gradient(ellipse at 50% 42%, #393939, #151515 72%) !important;
+  box-shadow: 0 24px 65px rgba(0,0,0,.32);
+}
+.kv-productFeature > div:nth-child(2) {
+  border-radius: 20px;
+  background: linear-gradient(145deg, rgba(130,130,130,.22), rgba(35,35,35,.38)) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(135%);
+  backdrop-filter: blur(22px) saturate(135%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 22px 55px rgba(0,0,0,.22);
+}
+.kv-card, .kv-stepCard, .kv-productFacts article, .kv-motionGrid article {
+  border-radius: 16px;
+  background: linear-gradient(145deg, rgba(155,155,155,.17), rgba(50,50,50,.20)) !important;
+  border: 1px solid rgba(255,255,255,.19) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.10), 0 18px 42px rgba(0,0,0,.24);
+}
+.kv-card:hover, .kv-stepCard:hover {
+  border-color: rgba(255,255,255,.40) !important;
+  box-shadow: 0 24px 60px rgba(0,0,0,.34), 0 0 24px rgba(215,25,32,.10) !important;
+}
+.kv-btn, .kv-stickyBuy {
+  border-radius: 3px;
+  box-shadow: 0 12px 34px rgba(215,25,32,.24);
+}
+.kv-section details {
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(140,140,140,.10), rgba(35,35,35,.16));
+  margin-bottom: 8px;
+}
+.kv-section details[open] { border-color: rgba(255,255,255,.28); }
+@media (max-width:760px) {
+  .kv-nav { background: rgba(95,98,104,.48) !important; }
+  .kv-nav::before { background-position: center 46%; }
+  .kv-heroVisual { min-height: 320px !important; border-radius: 16px; }
+  .kv-heroVisual img { transform: scale(.94); }
+  .kv-heroVisual > div:last-child { left: 10px !important; right: 10px; bottom: 10px !important; }
+  .kv-productFeature > div:first-child, .kv-productFeature > div:nth-child(2) { border-radius: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kv-navlinks a::after { transition: none; }
 }
