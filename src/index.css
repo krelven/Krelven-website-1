@@ -291,3 +291,68 @@ body {
     backdrop-filter: blur(11px) saturate(135%);
   }
 }
+
+
+/* Compact hero composition: product first, concise copy below */
+@media (max-width: 760px) {
+  #root > main .kv-hero {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 14px !important;
+    min-height: 0 !important;
+    padding: 18px 5% 34px !important;
+  }
+  #root > main .kv-hero > div:nth-child(2) {
+    order: 0 !important;
+    width: 100%;
+    min-height: 0 !important;
+    height: clamp(205px, 58vw, 270px) !important;
+    padding: 0 !important;
+    border-radius: 15px;
+    overflow: hidden;
+    background: linear-gradient(145deg, rgba(130,133,138,.22), rgba(35,37,41,.18)) !important;
+    border: 1px solid rgba(255,255,255,.28);
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    box-shadow: 0 12px 34px rgba(0,0,0,.28);
+  }
+  #root > main .kv-hero > div:nth-child(2) img {
+    object-fit: contain !important;
+    object-position: center !important;
+    padding: 7px !important;
+    transform: none !important;
+  }
+  #root > main .kv-hero > div:first-child:not(:first-child) { order: 1; }
+  #root > main .kv-hero > div.kv-reveal:first-of-type {
+    max-width: none !important;
+    width: 100%;
+    padding: 18px 16px !important;
+    border: 1px solid rgba(255,255,255,.27);
+    border-radius: 15px;
+    background: linear-gradient(145deg, rgba(128,131,136,.34), rgba(38,40,44,.27)) !important;
+    -webkit-backdrop-filter: blur(10px) saturate(130%);
+    backdrop-filter: blur(10px) saturate(130%);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 12px 30px rgba(0,0,0,.2);
+  }
+  #root > main .kv-hero .kv-h1 {
+    font-size: clamp(43px, 11vw, 58px) !important;
+    line-height: .91 !important;
+    margin: 16px 0 14px !important;
+  }
+  #root > main .kv-hero p {
+    font-size: 13px !important;
+    line-height: 1.65 !important;
+  }
+  #root > main .kv-hero > div.kv-reveal:first-of-type > div[style*="CARE IS A LUXURY"] {
+    margin-top: 14px !important;
+    padding: 10px 13px !important;
+  }
+  #root > main .kv-hero > div.kv-reveal:first-of-type > div[style*="display: flex"] {
+    margin-top: 18px !important;
+  }
+  #root > main .kv-hero > div.kv-reveal:first-of-type > div[style*="borderTop"] {
+    margin-top: 18px !important;
+    padding-top: 13px !important;
+  }
+}
