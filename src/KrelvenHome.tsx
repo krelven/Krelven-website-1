@@ -178,9 +178,7 @@ export default function KrelvenHome({ style }) {
     
     <section className="kv-hero" style={{position:"relative",padding:"112px 8% 96px",minHeight:690,display:"grid",gridTemplateColumns:"1fr 1.05fr",gap:42,alignItems:"center",background:"radial-gradient(ellipse at 78% 48%,#292929 0%,#111 38%,#070707 76%)",isolation:"isolate"}}>
       <div style={{position:"absolute",inset:0,zIndex:-1,background:"linear-gradient(90deg,#080808 0%,rgba(8,8,8,.92) 42%,rgba(8,8,8,.08) 100%)"}}/>
-      <div className="kv-reveal" style={{position:"relative",zIndex:2,maxWidth:590,alignSelf:"start"}}>
-        <div style={{display:"inline-flex",alignItems:"center",gap:10,border:"1px solid #4a2024",background:"#160d0e",padding:"10px 13px",fontSize:9,fontWeight:900,letterSpacing:".22em",color:"#ff5966"}}><span style={{width:6,height:6,borderRadius:"50%",background:"#e11d2e",boxShadow:"0 0 14px #e11d2e"}}/> The Art of Sneaker Care</div>
-      </div>
+      <div className="kv-reveal" style={{position:"relative",zIndex:2,maxWidth:590,alignSelf:"start",display:"flex",alignItems:"center",gap:10,fontSize:11,fontWeight:800,letterSpacing:".18em",color:"#f5f5f5"}}><span style={{width:6,height:6,flex:"0 0 6px",borderRadius:"50%",background:"#e11d2e"}}/>The Art of Sneaker Care</div>
       <div className="kv-heroVisual kv-reveal kv-delay2" style={{position:"relative",minHeight:520,display:"grid",placeItems:"center",overflow:"hidden",background:"radial-gradient(ellipse at 50% 46%,#414141 0%,#202020 42%,#101010 76%)",border:"1px solid #424242",boxShadow:"0 35px 90px #0009"}}>
         <img src={KREL_HERO} alt="KRELVEN full sneaker care kit: foam cleaner, wooden brush and dark grey microfiber cloth" style={{position:"absolute",inset:0,width:"100%",height:"100%",objectFit:"contain",objectPosition:"center",padding:0,boxSizing:"border-box",zIndex:1}}/><div style={{position:"absolute",inset:0,zIndex:2,pointerEvents:"none",background:"linear-gradient(0deg,#05050566,transparent 45%)"}}/><div style={{position:"absolute",left:22,bottom:18,zIndex:3,fontSize:9,letterSpacing:".2em",color:"#fff",textShadow:"0 2px 12px #000"}}>KRELVEN / COMPLETE THREE-PIECE KIT</div>
       </div>
