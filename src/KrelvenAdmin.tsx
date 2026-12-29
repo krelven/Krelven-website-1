@@ -199,7 +199,7 @@ export default function KrelvenAdmin({ style }) {
       "India",
       "Order ID: " + (order.order_number || ""),
       "Items: " + (order.quantity || 1) + " x KRELVEN Sneaker Cleaning Kit",
-    ].filter(Boolean).join("\\n")
+    ].filter(Boolean).join("\n")
     try {
       await navigator.clipboard.writeText(shippingText)
       setCopiedOrderId(order.id)
