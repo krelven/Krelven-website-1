@@ -80,7 +80,6 @@ export default function KrelvenInfoPage({title="KRELVEN",description="Care for Y
               <h2 className="kv-product-title">Sneaker Cleaning Kit</h2>
               <p className="kv-product-subtitle">A simple three-piece routine for your everyday sneakers.</p>
               <div className="kv-product-price"><strong>₹{kitPrice}</strong>{kitPrice<699 && <del>₹699</del>}<span>{catalog?.offer?.active ? "INTRODUCTORY PRICE" : "REGULAR PRICE"}</span></div>
-              <div className="kv-product-offer">{catalog?.offer?.active ? "FIRST 50 OFFER · "+catalog.offer.remaining+" LEFT" : "INTRODUCTORY OFFER ENDED"}</div>
               <button type="button" onClick={()=>addToCart("KRELVEN-KIT")} className="kv-product-add">ADD TO CART — ₹{kitPrice} <span>↗</span></button>
               <button type="button" onClick={()=>addToCart("KRELVEN-KIT")} className="kv-product-buy" style={{background:"#d71920",border:"1px solid #d71920",color:"#fff",justifyContent:"center",marginTop:10}}>BUY NOW <span>↗</span></button>
               <a href="/cart" className="kv-product-buy">VIEW CART <span>→</span></a>
