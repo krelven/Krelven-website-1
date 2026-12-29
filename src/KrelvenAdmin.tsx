@@ -32,6 +32,7 @@ export default function KrelvenAdmin({ style }) {
   const [editTracking,setEditTracking] = React.useState("")
   const [editCourier,setEditCourier] = React.useState("")
   const [editNote,setEditNote] = React.useState("")
+  const [copiedOrderId,setCopiedOrderId] = React.useState("")
   const [newOrderAlert,setNewOrderAlert] = React.useState(null)
   const [notificationPermission,setNotificationPermission] = React.useState(typeof Notification !== "undefined" ? Notification.permission : "unsupported")
   const seenOrderIds = React.useRef(new Set())
@@ -186,6 +187,28 @@ export default function KrelvenAdmin({ style }) {
     finally { setBusy(false) }
   }
 
+
+  const copyShippingDetails = async order => {
+    const shippingText = [
+      order.customer_name || "",
+      order.mobile || "",
+      order.email || "",
+      order.address || "",
+      [order.city, order.state].filter(Boolean).join(", "),
+      order.pincode || "",
+      "India",
+      "Order ID: " + (order.order_number || ""),
+      "Items: " + (order.quantity || 1) + " x KRELVEN Sneaker Cleaning Kit",
+    ].filter(Boolean).join("\\n")
+    try {
+      await navigator.clipboard.writeText(shippingText)
+      setCopiedOrderId(order.id)
+      window.setTimeout(() => setCopiedOrderId(current => current === order.id ? "" : current), 2200)
+    } catch {
+      setError("Could not copy shipping details. Please allow clipboard access and try again.")
+    }
+  }
+
   const startInventoryEdit = item => {
     setEditingSku(item.sku)
     setEditQuantity(String(item.quantity))
@@ -291,6 +314,9 @@ export default function KrelvenAdmin({ style }) {
               <div>{order.quantity} × KRELVEN Kit<br/><b>₹{(order.total_paise/100).toFixed(2)}</b></div>
               <div>{order.courier || "Courier not set"}<br/>{order.tracking_number || "Tracking not set"}</div>
             </div>
+            <button onClick={()=>copyShippingDetails(order)} style={{...button,marginTop:18,background:copiedOrderId===order.id?"#176b3a":"#fff",color:copiedOrderId===order.id?"#fff":"#111",border:"1px solid #ccc"}}>
+              {copiedOrderId===order.id ? "COPIED ✓" : "COPY SHIPPING DETAILS ⧉"}
+            </button>
             {editingOrderId===order.id ? <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(190px,1fr))",gap:12,marginTop:20,padding:18,background:"#f7f7f5",border:"1px solid #e5e5e5"}}>
               <label style={{fontSize:11,fontWeight:700}}>PAYMENT STATUS<select value={editPayment} onChange={e=>setEditPayment(e.target.value)} style={{display:"block",width:"100%",padding:12,marginTop:7,border:"1px solid #ccc",background:"#fff"}}>{["pending","under_review","verified","rejected","refunded"].map(v=><option key={v} value={v}>{v.toUpperCase()}</option>)}</select></label>
               <label style={{fontSize:11,fontWeight:700}}>ORDER STATUS<select value={editStatus} onChange={e=>setEditStatus(e.target.value)} style={{display:"block",width:"100%",padding:12,marginTop:7,border:"1px solid #ccc",background:"#fff"}}>{["awaiting_payment","confirmed","processing","shipped","delivered","cancelled"].map(v=><option key={v} value={v}>{v.toUpperCase()}</option>)}</select></label>
