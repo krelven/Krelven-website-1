@@ -34,7 +34,7 @@ const pages: Record<string, { title: string; description: string }> = {
   },
   "/faq": {
     title: "Frequently Asked Questions",
-    description: "Find answers about the KRELVEN Sneaker Cleaning Kit, usage guidance, introductory shipping offer and customer support.",
+    description: "Find answers about the KRELVEN Sneaker Cleaning Kit, usage guidance, the ₹99 delivery charge per order and customer support.",
   },
   "/privacy-policy": {
     title: "Privacy Policy",
@@ -46,7 +46,7 @@ const pages: Record<string, { title: string; description: string }> = {
   },
   "/shipping-policy": {
     title: "Shipping Policy",
-    description: "Free shipping for the first 50 eligible kit orders. A ₹90 shipping charge applies after the introductory offer ends.",
+    description: "A flat ₹99 delivery charge applies once per order, regardless of the number of items in the shipment.",
   },
   "/refund-policy": {
     title: "No-Return Policy",
