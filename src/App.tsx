@@ -74,13 +74,18 @@ export default function App() {
         }
         window.localStorage.setItem("krelven_analytics_visitor", visitorId)
       }
-      fetch("https://eqyupmylqwyinuvqtpoh.supabase.co/functions/v1/krelven-analytics?action=track", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ visitor_id: visitorId, page_path: path }),
-        keepalive: true,
-        credentials: "omit"
-      }).catch(() => {})
+      const recordVisit = (eventType: "page_view" | "heartbeat") => {
+        fetch("https://eqyupmylqwyinuvqtpoh.supabase.co/functions/v1/krelven-analytics?action=track", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ visitor_id: visitorId, page_path: path, event_type: eventType }),
+          keepalive: true,
+          credentials: "omit"
+        }).catch(() => {})
+      }
+      recordVisit("page_view")
+      const heartbeat = window.setInterval(() => recordVisit("heartbeat"), 60_000)
+      return () => window.clearInterval(heartbeat)
     } catch {
       // Analytics must never interrupt the shopping experience.
     }
