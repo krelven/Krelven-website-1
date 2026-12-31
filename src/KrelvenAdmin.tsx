@@ -3,6 +3,7 @@ import * as React from "react"
 const SUPABASE_URL = "https://eqyupmylqwyinuvqtpoh.supabase.co"
 const KEY = "sb_publishable_4VxjWI9pcgQH3_NgZNrbbg_LbSiDJvq"
 const ADMIN_API = SUPABASE_URL + "/functions/v1/krelven-admin"
+const ANALYTICS_API = SUPABASE_URL + "/functions/v1/krelven-analytics"
 const TURNSTILE_SITE_KEY = "0x4AAAAAAGz2zdUk_xEdXQbL"
 const storageKey = "krelven_admin_session"
 
@@ -14,6 +15,8 @@ export default function KrelvenAdmin({ style }) {
   const [refreshToken,setRefreshToken] = React.useState("")
   const [orders,setOrders] = React.useState([])
   const [inventory,setInventory] = React.useState([])
+  const [analytics,setAnalytics] = React.useState(null)
+  const [analyticsError,setAnalyticsError] = React.useState("")
   const [busy,setBusy] = React.useState(false)
   const [error,setError] = React.useState("")
   const [ready,setReady] = React.useState(false)
@@ -53,6 +56,17 @@ export default function KrelvenAdmin({ style }) {
     seenOrderIds.current = new Set(incomingOrders.map(order => order.id))
     setOrders(incomingOrders)
     setInventory(data.inventory || [])
+    try {
+      const analyticsResponse = await fetch(ANALYTICS_API + "?action=stats", {
+        headers: { "apikey": KEY, "Authorization": "Bearer " + access, "x-krelven-access-key": suppliedKey || accessKey }
+      })
+      const analyticsData = await analyticsResponse.json()
+      if (!analyticsResponse.ok) throw new Error(analyticsData?.error || "Unable to load website analytics")
+      setAnalytics(analyticsData.analytics || null)
+      setAnalyticsError("")
+    } catch (analyticsLoadError) {
+      setAnalyticsError(analyticsLoadError?.message || "Website analytics unavailable")
+    }
   }
 
   const saveSession = session => {
@@ -150,7 +164,7 @@ export default function KrelvenAdmin({ style }) {
   const logout = async () => {
     try { if(token) await fetch(SUPABASE_URL+"/auth/v1/logout",{method:"POST",headers:{"apikey":KEY,"Authorization":"Bearer "+token}}) } catch {}
     try { window.sessionStorage.removeItem(storageKey) } catch {}
-    setToken(""); setRefreshToken(""); setAccessKey(""); setPassword(""); setOrders([]); setInventory([]); setError("")
+    setToken(""); setRefreshToken(""); setAccessKey(""); setPassword(""); setOrders([]); setInventory([]); setAnalytics(null); setAnalyticsError(""); setError("")
   }
 
   const enableNotifications = async () => {
@@ -267,6 +281,40 @@ export default function KrelvenAdmin({ style }) {
           <div style={panel}><div style={{fontSize:11,color:"#888"}}>KIT STOCK</div><strong style={{fontSize:30}}>{inventory.find(i=>i.sku==="KRELVEN-KIT")?.quantity ?? "—"}</strong></div>
           <div style={panel}><div style={{fontSize:11,color:"#888"}}>AWAITING PAYMENT</div><strong style={{fontSize:30}}>{orders.filter(o=>o.payment_status!=="verified").length}</strong></div>
         </div>
+        <h2 style={{fontSize:22,margin:"36px 0 14px"}}>Website Analytics</h2>
+        <p style={{fontSize:12,color:"#777",lineHeight:1.7,margin:"-4px 0 14px"}}>Unique visitors are counted by a random browser ID. The same browser is counted once per reporting period; another device or a cleared browser storage may count separately. Tracking starts after this update is published. Admin visits are excluded.</p>
+        {analyticsError && <p role="status" style={{fontSize:12,color:"#a21b13",background:"#fff0ef",padding:12}}>{analyticsError}</p>}
+        <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(155px,1fr))",gap:12,marginBottom:18}}>
+          {[
+            ["UNIQUE VISITORS · ALL TIME",analytics?.total_visitors],
+            ["TODAY'S VISITORS",analytics?.today_visitors],
+            ["YESTERDAY'S VISITORS",analytics?.yesterday_visitors],
+            ["LAST 7 DAYS",analytics?.last_7_days_visitors],
+            ["LAST 30 DAYS",analytics?.last_30_days_visitors],
+            ["TOTAL PAGE VIEWS",analytics?.total_page_views],
+            ["LIVE · LAST 5 MIN",analytics?.live_visitors],
+          ].map(([label,value])=><div key={label} style={panel}><div style={{fontSize:10,color:"#888",letterSpacing:".06em"}}>{label}</div><strong style={{fontSize:30,display:"block",marginTop:9}}>{value === undefined || value === null ? "—" : Number(value).toLocaleString("en-IN")}</strong></div>)}
+        </div>
+        <section style={{...panel,marginBottom:30}}>
+          <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:12,flexWrap:"wrap"}}>
+            <b>Visitor trend · Last 7 days</b>
+            <span style={{fontSize:11,color:"#888"}}>Unique browsers per day · India time</span>
+          </div>
+          {analytics?.daily_series?.length ? (() => {
+            const maxVisitors = Math.max(1, ...analytics.daily_series.map(day => Number(day.visitors || 0)))
+            return <div style={{display:"grid",gridTemplateColumns:"repeat(7,minmax(0,1fr))",gap:8,alignItems:"end",height:174,marginTop:22}}>
+              {analytics.daily_series.map(day => {
+                const visitors = Number(day.visitors || 0)
+                const height = visitors ? Math.max(10, Math.round(visitors / maxVisitors * 118)) : 4
+                return <div key={day.date} style={{height:"100%",display:"flex",flexDirection:"column",justifyContent:"end",alignItems:"center",gap:7,minWidth:0}}>
+                  <span style={{fontSize:10,color:"#555"}}>{visitors}</span>
+                  <div title={day.date + ": " + visitors + " unique visitors"} style={{height,width:"100%",maxWidth:42,background:"#d71920",borderRadius:"4px 4px 0 0"}}/>
+                  <span style={{fontSize:9,color:"#888"}}>{new Date(day.date + "T12:00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short"})}</span>
+                </div>
+              })}
+            </div>
+          })() : <p style={{fontSize:12,color:"#888",marginTop:20}}>No visitor data recorded yet.</p>}
+        </section>
         <h2 style={{fontSize:22,margin:"36px 0 14px"}}>Inventory</h2>
         <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(220px,1fr))",gap:12,marginBottom:30}}>
           {inventory.map(item=><article key={item.sku} style={panel}>
