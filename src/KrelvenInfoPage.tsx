@@ -211,8 +211,10 @@ export default function KrelvenInfoPage({title="KRELVEN",description="Care for Y
           </> : isPrivacy ? <>
             <h2 style={{fontSize:19}}>Information we collect</h2>
             <p style={{fontSize:13,lineHeight:1.9,color:"#c7c7c7"}}>When you place an order or contact us, we may collect your name, mobile number, optional email address, delivery address, city, state, PIN code, order quantity, order number and support messages. If you voluntarily send a payment reference, we may use it to identify and verify your payment.</p>
+            <h2 style={{fontSize:19}}>Website analytics</h2>
+            <p style={{fontSize:13,lineHeight:1.9,color:"#c7c7c7"}}>We use a randomly generated browser identifier stored in your browser's local storage to measure unique browser visits, page views and recent activity. Our analytics records contain a one-way hash of that identifier, the page path and event timestamp; they do not contain your name, contact details or IP address. Clearing browser storage or using another browser or device may be counted as a new visitor. Analytics are used to understand website traffic and improve the site.</p>
             <h2 style={{fontSize:19}}>How we use information</h2>
-            <p style={{fontSize:13,lineHeight:1.9,color:"#c7c7c7"}}>We use this information to receive and process order requests, verify UPI payments, arrange delivery, provide order tracking, respond to questions, prevent misuse and maintain necessary business records.</p>
+            <p style={{fontSize:13,lineHeight:1.9,color:"#c7c7c7"}}>We use this information to receive and process order requests, verify UPI payments, arrange delivery, provide order tracking, respond to questions, understand website traffic, prevent misuse and maintain necessary business records.</p>
             <h2 style={{fontSize:19}}>Sharing and payment</h2>
             <p style={{fontSize:13,lineHeight:1.9,color:"#c7c7c7"}}>We share only the information needed with courier or delivery partners to fulfil an order, and where disclosure is required by law. We do not ask for or store your UPI PIN, OTP, or banking password. UPI payments are handled through your chosen payment app and are manually checked by KRELVEN; this website does not automatically verify payment.</p>
             <h2 style={{fontSize:19}}>Storage, security and your choices</h2>
