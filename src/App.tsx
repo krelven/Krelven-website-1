@@ -1,3 +1,4 @@
+import * as React from "react"
 import KrelvenHome from "./KrelvenHome"
 import KrelvenInfoPage from "./KrelvenInfoPage"
 import KrelvenCheckout from "./KrelvenCheckout"
@@ -56,6 +57,34 @@ const pages: Record<string, { title: string; description: string }> = {
 
 export default function App() {
   const path = window.location.pathname.replace(/\/$/, "") || "/"
+  React.useEffect(() => {
+    if (path === "/admin" || path.startsWith("/admin/")) return
+    try {
+      let visitorId = window.localStorage.getItem("krelven_analytics_visitor")
+      if (!visitorId) {
+        if (window.crypto && "randomUUID" in window.crypto) {
+          visitorId = window.crypto.randomUUID()
+        } else {
+          const bytes = new Uint8Array(16)
+          window.crypto.getRandomValues(bytes)
+          bytes[6] = (bytes[6] & 15) | 64
+          bytes[8] = (bytes[8] & 63) | 128
+          const hex = Array.from(bytes, value => value.toString(16).padStart(2, "0")).join("")
+          visitorId = hex.slice(0,8) + "-" + hex.slice(8,12) + "-" + hex.slice(12,16) + "-" + hex.slice(16,20) + "-" + hex.slice(20)
+        }
+        window.localStorage.setItem("krelven_analytics_visitor", visitorId)
+      }
+      fetch("https://eqyupmylqwyinuvqtpoh.supabase.co/functions/v1/krelven-analytics?action=track", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ visitor_id: visitorId, page_path: path }),
+        keepalive: true,
+        credentials: "omit"
+      }).catch(() => {})
+    } catch {
+      // Analytics must never interrupt the shopping experience.
+    }
+  }, [path])
   if (path === "/") return <KrelvenHome style={{}} />
   if (path === "/checkout") return <KrelvenCheckout style={{}} />
   if (path === "/admin") return <KrelvenAdmin style={{}} />
